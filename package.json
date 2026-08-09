@@ -6,11 +6,15 @@
     "client",
     "server"
   ],
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
   "scripts": {
-    "dev:server": "npm run dev --workspace=server",
-    "dev:client": "npm run dev --workspace=client",
-    "build:server": "npm run build --workspace=server",
-    "build:client": "npm run build --workspace=client",
-    "build": "npm run build --workspace=server && npm run build --workspace=client"
+    "dev:server": "node init && npm run dev --workspace=server",
+    "dev:client": "node init && npm run dev --workspace=client",
+    "build:server": "node init && npm run build --workspace=server",
+    "build:client": "node init && npm run build --workspace=client",
+    "build": "node init && npm run build --workspace=server && npm run build --workspace=client",
+    "postbuild": "node -e \"const fs = require('fs'); fs.rmSync('dist', {recursive:true, force:true}); fs.cpSync('client/dist', 'dist', {recursive:true});\""
   }
 }
